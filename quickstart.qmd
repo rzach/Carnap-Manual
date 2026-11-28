@@ -27,13 +27,13 @@ of the types listed on [the main page](index.html). They are:
 
 1. [Derivations](derivations.html)
 2. [Truth Tables](truth-tables.html)
-3. [Translations](translation.html) **Not yet implemented**
+3. [Translations](translation.html)
 4. [Model Checking](modelchecker.html)
 5. [Gentzen-Prawitz Natural Deduction](gentzen-ND.html)
 6. [Sequent Calculus Deductions](sequent-calculus.html)
 7. [Qualitative Problems](qualitative.html), e.g., multiple-choice
-8. [Truth Trees (Semantic Tableaux)](truth-tree.html) **Not yet implemented**
-9. [Syntax Checking](syntax-check.html) **Not yet implemented**
+8. [Truth Trees (Semantic Tableaux)](truth-tree.html)
+9. [Syntax Checking](syntax-check.html)
 
 Each assignment document is a plain text file formatted in Markdown, a
 simple markup language.  (Typically, the extension of Markdown text
@@ -81,21 +81,23 @@ Markdown (pandoc)).
 Next you turn each problem into a Carnap code block. For instance, a
 translation exercise will be put into your Markdown document as:
 
-    ~~~{.Translate .Prop}
-    3.1 P/\Q : People want to know what's going on and questions are unavoidable
-    ~~~
+    :::translate{id="3.1" variant="prop"}
+    People want to know what's going on and questions are unavoidable
+    - P/\Q
+    :::
 
-`.Translate` tells Carnap that you want a translation exercise.
-`.Prop` tells Carnap it should use its propositional equivalence
+`:::translate` tells Carnap that you want a translation exercise.
+`variant="prop"` tells Carnap it should use its propositional equivalence
 checker to test if the solution provided by the student is equivalent
 to the solution you provide. The number 3.1 indicates the exercise
 number. It is followed by a model solution. The colon separates the
 solution from the text that will be presented for translation. The
 result of the above is:
 
-~~~{.Translate .Prop}
-3.1 P/\Q : People want to know what's going on and questions are unavoidable
-~~~
+:::translate{id="3.1"}
+People want to know what's going on and questions are unavoidable
+- P/\Q
+:::
 
 Each Carnap code block takes a number of options as well, which are
 described in the linked pages above. The most important one is perhaps
@@ -105,24 +107,25 @@ Carnap formats formulas it displays to the student.
 
 For instance,
 
-    ~~~{.SynChecker .Match system="LogicBookSD"} 
-    1.1 (P /\ Q) -> R 
-    ~~~
-    ~~~{.SynChecker .Match system="thomasBolducAndZachTFL2019"} 
-    1.1 (P /\ Q) -> R 
-    ~~~
+    :::syntax-tree{id="1.1a" system="forallx-magnus"} 
+    - (P /\ Q) -> R 
+    :::
+    :::syntax-tree{id="1.1b" system="forallx-calgary"} 
+    - (P /\ Q) -> R 
+    :::
 
 will generate:
 
-~~~{.SynChecker .Match system="LogicBookSD"} 
-1.1 (P /\ Q) -> R 
-~~~
-~~~{.SynChecker .Match system="thomasBolducAndZachTFL"} 
-1.1 (P /\ Q) -> R 
-~~~
+:::syntax-tree{id="1.1a" system="forallx-magnus"} 
+- (P /\ Q) -> R 
+:::
+:::syntax-tree{id="1.1b" system="forallx-calgary"} 
+- (P /\ Q) -> R 
+:::
 
-The attributes `LogicBookSD` and `thomasBolducAndZachTFL`
-correspond to the syntax and conventions of *The Logic Book*, and
+The attributes `forallx-magnus` and `forallx-calgary`
+correspond to the syntax and conventions of P. D. Magnus's original
+*forall x*, and
 *forall x: Calgary*, respectively. The available `system` attributes
 are described on the [Systems](systems.html) page.
 
@@ -149,17 +152,16 @@ notes field (e.g., say, "First uplaod") and click "Upload revision".
 
 Once your document is uploaded, it will show up as a revision in the
 *Content record*. If you click on the *Details* link for a revision, Carnap will display
-the the *Revision record* for the document, in the version
+the *Revision record* for the document, in the version
 corresponding to the revision you selected. The content record shows
 both the source code (Markdown) and how Carnap will display the
 document to students.
-to you the same way that students will see it.
 
 You might first have to go through a bit of proof-reading. If the page
-does not display the way you want it to, you can creat a new revision
+does not display the way you want it to, you can create a new revision
 directly on the server. Go (back) to the *Content record* for the
 document you uploaded, and click *Create revision* in the lower right
-corner. This will open the document for editiong, with a preview next
+corner. This will open the document for editing, with a preview next
 to it. (If the preview does not fit in the same window, you will see
 *Write* and *Preview* buttons at the top to switch between editing and
 preview.) When you are done fixing your document, you can give the
@@ -176,7 +178,7 @@ Clicking on the course title will take you to the *Course record* for
 the course you created.
 
 You will provide your students with an enrolment link which you can
-find   See the documentation of the [Course and assignment management](dashboard.html) for more detail.
+find.   See the documentation of the [Course and assignment management](dashboard.html) for more detail.
 
 When you (and your students) are ready, you can assign any of your
 content items as an assignment to your students. To do this, create an
@@ -203,7 +205,7 @@ feedback, etc.)
 
 Once you save your draft (click *Save assignment* in the lower right
 corner), you will see the *Assignment record* for your new assignment.
-(You can alos get there by clicking on the assignment title in the
+(You can also get there by clicking on the assignment title in the
 course record.) Here you can go back to the draft settings for the
 assignment (*Edit assignment*), delete the assignment (*Delete
 draft*), or publish it (*Publish assignment*).
@@ -214,7 +216,7 @@ assignment is submitted, Carnap records the point value you have given
 to the problems as a score for the student.  Students can see which
 problems they have submitted and how many points they earned. You can
 also (in the course record page for your course) see a list of
-enrolled students. Below the *assignment management* section of your
+enrolled students. Below the *Assignment management* section of your
 course record, there is a link to download grades for the entire
 course. To download grades for a specific assignment, go to the
 assignment record, then click on *Grades* in the "Policy and grading

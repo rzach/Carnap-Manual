@@ -49,7 +49,7 @@ Everything is fine
 These are completed as above. Carnap conducts a proof search
 attempting to show the provided answer equivalent to the model
 solution(s). Equivalence of first-order sentences is undecidable, so
-this does not always provide a reliable answer. In some cases.
+this does not always provide a reliable answer.
 
 ## Exact Translations
 

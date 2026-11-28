@@ -189,7 +189,7 @@ system specified with a `theory` block. Currently, the built-in
 systems are:
 
 - `prop`: Carnap's default propositional language.
-- `forallx-calgary-2019`: First-order language FOL according to *forallx:
+- `forallx-calgary`: First-order language FOL according to *forallx:
   Calgary*'s conventions.
 - `forallx-magnus`: The language QL from P. D. Magnus's original *forallx*.
 - `gentzen-lk`: Rules for (identity-free) first-order sequent calculus.
@@ -208,8 +208,8 @@ The available types of exercises are:
 5. [Gentzen-Prawitz Natural Deduction](gentzen-ND.html)
 6. [Sequent Calculus Deductions](sequent-calculus.html)
 7. [Qualitative Problems](qualitative.html)
-8. [Truth Trees (Semantic Tableaux)](truth-tree.html) **Not yet implmented**
-9. [Syntax Checking](syntax-check.html) **Not yet implmented**
+8. [Truth Trees (Semantic Tableaux)](truth-tree.html) 
+9. [Syntax Checking](syntax-check.html)
 
 To learn more about each one, including the available options and
 additional attributes, follow the links above.

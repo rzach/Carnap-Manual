@@ -66,6 +66,22 @@ Adjoining subproofs don't need to be separated by blank lines or `--`:
 a line justified as an assumption at the same indentation level as a
 previous assumption starts a new sibling subproof.
 
+Carnap uses the Aufbau proof checker which in turn uses Metamath Zero
+(MM0) syntax. Carnap implements some "syntactic sugar" so that the
+syntax you use to write formulas are as they are specified in the
+textbooks. But some quirks require additional care. One is that when
+you specify a theorem, you have to say which variables in it are
+bound using braces, e.g., `{ x y : var }`. Some systems also reserve
+some symbols for specific uses, e.g., in `forallx-calgary`, names `a`
+through `e` are reserved for "eigenvariables", i.e., the fresh names
+used in ∀I and ∃E. If you want to use these as regular constant
+symbols in an assignment, you have to say so: `( b: name )`. For instance:
+
+    ::::aufbau-proof-fitch{id="bound" system="forallx-calgary"}
+    theorem bound { x : var}  ( b: name) : $ Ax L(x, b); Ax(L(b, x) -> x = i) ⊢ b = i $
+    ----
+    ::::
+
 ## Partial Solutions
 
 A (partial) solution to a problem can be included by following a problem with a
